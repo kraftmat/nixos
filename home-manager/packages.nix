@@ -42,5 +42,8 @@
     mumble
     antigravity
     pkgs-unstable.niri-sidebar
+    umu-launcher
+    lutris
+    winetricks
   ];
 }
