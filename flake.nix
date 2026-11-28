@@ -8,7 +8,14 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    yapfast.url = "github:yapfast/yapfast";
+    serein = {
+        url = "github:ViceVerse-cz/Serein";
+        inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    yapfast = {
+   		 url = "github:yapfast/yapfast";
+   		 inputs.nixpkgs.follows = "nixpkgs";
+    }; 
     nur.url = "github:nix-community/NUR";
     dms = {
       url = "github:AvengeMedia/DankMaterialShell/stable";
@@ -52,7 +59,7 @@
           inherit system;
           specialArgs = {
             inherit inputs hostName pkgs-unstable;
-            inherit (inputs) dms dms-plugin-registry fjordlauncher yapfast;
+            inherit (inputs) dms dms-plugin-registry fjordlauncher yapfast serein;
           };
           modules = [
             ./hosts/${name}   

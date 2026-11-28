@@ -1,4 +1,4 @@
-{ pkgs, pkgs-unstable, inputs, yapfast, ... }:
+{ pkgs, pkgs-unstable, inputs, yapfast, serein, ... }:
 
 {
   home.packages = with pkgs; [
@@ -38,8 +38,9 @@
     compsize
     valent
     pkgs-unstable.opencode
-	yapfast.packages.${pkgs.system}.default
-    mumble
+	#yapfast.packages.${pkgs.system}.default
+	inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.default
+	mumble
     antigravity
     pkgs-unstable.niri-sidebar
     umu-launcher
