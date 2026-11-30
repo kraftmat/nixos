@@ -65,6 +65,18 @@
     home.stateVersion = "26.05";
   };
 
+  # ser
+  services.searx = {
+    enable = true;
+    redisCreateLocally = true;
+    settings.server = {
+      bind_address = "192.168.1.8";
+      port = 8888;
+    };
+  };
+  systemd.services.searx.serviceConfig.EnvironmentFile =
+    "/var/lib/searxng/secrets.env";
+  
   # ── podman  ───────────────────────────────────────────────────────────────
   virtualisation.podman = {
       enable = true;
@@ -87,7 +99,10 @@
     ];
 
  	#ports
-    networking.firewall.allowedTCPPorts = [ 25565 ];
+    networking.firewall.allowedTCPPorts = [
+     25565
+     8888
+     ];
     networking.firewall.allowedUDPPorts = [ 24454 ];
     
   system.stateVersion = "26.05";
