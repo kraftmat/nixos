@@ -19,6 +19,7 @@
 
   # ── Cursor не ии ────────────────────────────────────────────────────────────────
   home.pointerCursor = {
+  	enable = true; 
     gtk.enable = true;
     x11.enable = true;
     package = pkgs.bibata-cursors;
@@ -26,5 +27,5 @@
     size = 24;
   };
 
-  services.easyeffects.enable = true;
+  services.easyeffects.enable = true; 
 }

@@ -2,15 +2,15 @@
   description = "kraftmat";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+	home-manager = {
+	      url = "github:nix-community/home-manager/master";
+	      inputs.nixpkgs.follows = "nixpkgs";
+	    };
     serein = {
         url = "github:ViceVerse-cz/Serein";
-        inputs.nixpkgs.follows = "nixpkgs-unstable";
+        inputs.nixpkgs.follows = "nixpkgs";
     };
     yapfast = {
    		 url = "github:yapfast/yapfast";
@@ -28,7 +28,7 @@
     fjordlauncher.url = "github:unmojang/FjordLauncher";
   };
 
-  outputs = { nixpkgs, nixpkgs-unstable, home-manager, nur, ... } @ inputs:
+  outputs = { nixpkgs, nixpkgs-stable, home-manager, nur, ... } @ inputs:
     let
       system = "x86_64-linux";
 
@@ -46,7 +46,7 @@
         # })
       ];
 
-      pkgs-unstable = import nixpkgs-unstable {
+      pkgs-stable = import nixpkgs-stable {
         inherit system;
         config.allowUnfree = true;
       };
@@ -58,7 +58,7 @@
         nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit inputs hostName pkgs-unstable;
+            inherit inputs hostName pkgs-stable;
             inherit (inputs) dms dms-plugin-registry fjordlauncher yapfast serein;
           };
           modules = [

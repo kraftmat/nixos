@@ -1,4 +1,4 @@
-{ pkgs, pkgs-unstable, inputs, yapfast, serein, ... }:
+{ pkgs, pkgs-stable, inputs, yapfast, serein, ... }:
 
 {
   home.packages = with pkgs; [
@@ -34,15 +34,15 @@
     inter
     go
     gamescope
-    pkgs-unstable.strawberry
+    strawberry
     compsize
     valent
-    pkgs-unstable.opencode
-	#yapfast.packages.${pkgs.system}.default
+    opencode
+	yapfast.packages.${pkgs.system}.default
 	inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.default
+	fluxer-bin
 	mumble
-    antigravity
-    pkgs-unstable.niri-sidebar
+    niri-sidebar
     umu-launcher
     lutris
     winetricks
