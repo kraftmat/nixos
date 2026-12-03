@@ -2,6 +2,8 @@
 
 {
   home.packages = with pkgs; [
+	jq
+  	wl-freeze
     xwayland-satellite
     wl-clipboard
     brightnessctl
@@ -42,7 +44,6 @@
 	inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.default
 	fluxer-bin
 	mumble
-    niri-sidebar
     umu-launcher
     lutris
     winetricks
