@@ -13,10 +13,10 @@
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
-    fileSystems."/mnt/old" =
-      { device = "/dev/disk/by-uuid/1159e402-4167-4197-b414-08be8f35dfff";
-        fsType = "btrfs";
-        options = [ "subvol=@home" "compress=zstd" "noatime" "ssd" "discard=async" "nofail" ];
+    fileSystems."/mnt/gamaz" =
+      { device = "/dev/disk/by-uuid/65a717f8-5b5f-410f-9637-bb073bdf129c";
+        fsType = "ext4";
+        options = [ "defaults" "noatime" "nofail" ];
       };
 
     fileSystems."/" =

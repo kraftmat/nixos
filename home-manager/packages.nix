@@ -3,6 +3,7 @@
 {
   home.packages = with pkgs; [
 	jq
+	appimage-run
   	wl-freeze
     xwayland-satellite
     wl-clipboard
