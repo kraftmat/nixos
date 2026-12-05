@@ -24,12 +24,7 @@
 
   services.cloudflare-warp.enable = true;
 
-  services.zerotierone = {
-    enable = true;
-    joinNetworks = [
-      "b9a18a606ffecb53"
-    ];
-  };
+  services.tailscale.enable = true;
 
   # ── Throne ────────────────────────────────────────────────────────────────
   programs.throne = {

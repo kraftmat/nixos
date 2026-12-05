@@ -13,7 +13,7 @@ in
   options.services.zapret-home = {
     enable        = lib.mkEnableOption "zapret-home";
     interface     = lib.mkOption { type = lib.types.str;  default = "eth0"; };
-    strategy      = lib.mkOption { type = lib.types.str;  default = "general.bat"; };
+    strategy      = lib.mkOption { type = lib.types.str;  default = "general_alt12.bat"; };
     gamefiltertcp = lib.mkOption { type = lib.types.bool; default = true; };
     gamefilterudp = lib.mkOption { type = lib.types.bool; default = true; };
   };
