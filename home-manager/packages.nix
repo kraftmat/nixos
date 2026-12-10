@@ -43,10 +43,12 @@
     opencode
 	yapfast.packages.${pkgs.system}.default
 	inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.default
+	concord-tui
 	fluxer-bin
 	mumble
     umu-launcher
     lutris
+    heroic
     winetricks
   ];
 }

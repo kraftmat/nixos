@@ -9,10 +9,10 @@
     settings = {
       Peers = [
 	tls://mskaeza.i113d.ru:12632
-	tls://ralsei.ru:12345
 	tls://yg-vvo.magicum.net:29331
 	tls://cm1.wwire.su:2231
 	tls://mskaeza.i113d.ru:12632
+	tls://daiyousei.nadeko.net:44442
      ];
       MulticastInterfaces = [ ];
     };

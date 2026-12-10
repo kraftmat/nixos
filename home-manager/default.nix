@@ -5,7 +5,7 @@
     ./dms.nix
     ./niri.nix
     ./qtct.nix
-    ./cfg/floorp-matugen.nix
+    ./cfg/matugen.nix
 
     ./packages.nix
     ./desktop.nix
