@@ -12,12 +12,9 @@
     procps
     screen
     ffmpeg
-    nixd
-    nixfmt
     statix
     cloudflared
     compsize
-    docker-compose
     pulseaudio
   ];
 

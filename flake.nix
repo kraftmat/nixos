@@ -1,36 +1,26 @@
 {
-  description = "kraftmat";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
-    chaotic.url = "github:chaotic-cx/nyx";
-    home-manager = {
-      url = "github:nix-community/home-manager/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    serein = {
-      url = "github:ViceVerse-cz/Serein";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    yapfast = {
-      url = "github:yapfast/yapfast";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nur.url = "github:nix-community/NUR";
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    dms-plugin-registry = {
-      url = "github:AvengeMedia/dms-plugin-registry";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    fjordlauncher = {
-    	url = "github:unmojang/FjordLauncher";
-    	inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
+inputs = {
+  nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+
+  chaotic.url = "github:chaotic-cx/nyx";
+
+  home-manager.url = "github:nix-community/home-manager/master";
+  home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+  nur.url = "github:nix-community/NUR";
+
+  dms.url = "github:AvengeMedia/DankMaterialShell/stable";
+  dms.inputs.nixpkgs.follows = "nixpkgs";
+
+  dms-plugin-registry.url = "github:AvengeMedia/dms-plugin-registry";
+  dms-plugin-registry.inputs.nixpkgs.follows = "nixpkgs";
+
+  fjordlauncher.url = "github:unmojang/FjordLauncher";
+  fjordlauncher.inputs.nixpkgs.follows = "nixpkgs";
+};
+
 
   outputs = { nixpkgs, nixpkgs-stable, chaotic, home-manager, nur, ... } @ inputs:
     let
@@ -54,7 +44,7 @@
           inherit system;
           specialArgs = {
             inherit inputs hostName pkgs-stable;
-            inherit (inputs) dms dms-plugin-registry fjordlauncher yapfast serein chaotic;
+            inherit (inputs) dms dms-plugin-registry fjordlauncher chaotic;
           };
           modules = [
             ./hosts/${name}

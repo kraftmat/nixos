@@ -16,7 +16,7 @@
     enable = true;
   };
 
-  # ── SSH ───────────────────────────────────────────────────────────────────
+  # ssh
   services.openssh.enable = true;
   services.openssh.ports = [ 2222 ];
 }

@@ -13,6 +13,7 @@
     ./git.nix
     ./terminal.nix
     ./obs.nix
+    ./firefox.nix
     ./micro.nix
     ./equibop.nix
     ./nixmonitor.nix

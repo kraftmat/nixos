@@ -1,5 +1,5 @@
 { pkgs, lib, config, ... }:
-
+# слоп но робит
 let
   cfg = config.services.zapret-home;
   zapretSrc = pkgs.fetchFromGitHub {

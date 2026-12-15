@@ -53,7 +53,7 @@
           hostnameWidget.enable = true;
           nixPackageRunner.enable = true;
           quickCapture.enable = true;
-          dankKDEConnect.enable = true;
+          #dankKDEConnect.enable = true; # не нужно 4235
           codec = {
             enable = true;
             src = codec;

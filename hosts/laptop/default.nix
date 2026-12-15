@@ -1,23 +1,22 @@
 { config, lib, pkgs, hostName, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ./podman.nix ];
+  imports = [ ./hardware-configuration.nix ./modules/podman.nix];
 
   networking.hostName = hostName;
 
+  # запрет
   services.zapret-home = {
     enable    = true;
     interface = "wlo1";
   };
 
-  # ── Ядро ────────────────────────────────────────────────────────────
+  # параметры ядра
   boot.kernelParams = [ "intel_pstate=active" "nvidia.NVreg_DynamicPowerManagement=0x02" ];
   boot.initrd.kernelModules = [ "i915" ];
   hardware.cpu.intel.updateMicrocode = true;
-  hardware.cpu.amd.updateMicrocode = false;
-  boot.kernelPackages = lib.mkForce pkgs.linuxKernel.packages.linux_xanmod; #дрова нвиди фигня,не робят с 7.2
 
-  # ── Графика ──────────────────────────────────────
+  # дрова нвидя и фигня для инцела
   hardware.graphics.extraPackages = with pkgs; [
     intel-media-driver
     libva-vdpau-driver
@@ -50,11 +49,11 @@
     };
   };
 
-  # ── Питание ───────────────────────────────────────────────────────────────
+  # питание
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
 
-  # ── Home Manager ─────────────────────────────────
+  # hm
   home-manager.extraSpecialArgs.hostConfig = {
     enableLact = false;
     isLaptop = true;
@@ -64,10 +63,11 @@
   home-manager.users.kraftmat = {
     home.stateVersion = "26.05";
   };
- 	#ports
-    networking.firewall = {
-   	 allowedTCPPorts = [ 25565 ];
-   	 allowedUDPPorts = [ 24454 ];
-    };
+
+  # порты
+  networking.firewall = {
+    allowedTCPPorts = [ 25565 ];
+    allowedUDPPorts = [ 24454 ];
+  };
   system.stateVersion = "26.05";
 }

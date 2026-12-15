@@ -1,9 +1,14 @@
 { pkgs, ... }:
 
 {
-  # ── niri ──────────────────────────────────────────────────────────────────
   programs.niri.enable = true;
-  systemd.user.services.niri-flake-polkit.enable = false;
+
+  programs.fish.enable = true;
+
+#  programs.kdeconnect = {
+#    enable = true;
+#    package = pkgs.valent;  не нужно 4235
+#  };
 
   environment.sessionVariables = {
     MOZ_ENABLE_WAYLAND = "1";
@@ -18,7 +23,7 @@
   security.polkit.enable = true;
   services.gvfs.enable = true;
 
-  # ── Display manager ───────────────────────────────────────────────────────
+  # ly
   services.displayManager.ly = {
     enable = true;
     settings = {

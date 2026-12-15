@@ -24,9 +24,6 @@
 
   services.cloudflare-warp.enable = true;
 
-  services.tailscale.enable = true;
-
-  # ── Throne ────────────────────────────────────────────────────────────────
   programs.throne = {
     enable = true;
     tunMode.enable = true;

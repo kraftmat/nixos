@@ -4,13 +4,14 @@
   imports = [ ./hardware-configuration.nix ];
 
   networking.hostName = hostName;
-  networking.interfaces.enp3s0.wakeOnLan.enable = true;
 
+  # запрет
   services.zapret-home = {
     enable    = true;
     interface = "enp4s0";
   };
 
+  # удалить,после трех недель
   chaotic.cachyos-eac.enable = true;
   specialisation.eac.configuration = {
       environment.systemPackages = with pkgs; [
@@ -23,11 +24,7 @@
   boot.kernelParams = [ "amd_pstate=active" "amdgpu.ppfeaturemask=0xffffffff" ];
   boot.initrd.kernelModules = [ "amdgpu" ];
   hardware.cpu.amd.updateMicrocode = true;
-  hardware.cpu.intel.updateMicrocode = false;
   boot.kernelPackages = lib.mkForce pkgs.linuxPackages_cachyos-eac-bin;
-
-  # ── Графика ───────────────────────────────────────────────────────────────
-  services.xserver.videoDrivers = [ "amdgpu" ];
 
   # LACT
   systemd.services.lact = {
@@ -39,7 +36,7 @@
     wantedBy = [ "multi-user.target" ];
   };
 
-  # ── Home Manager ─────────────────────────────────
+  # Hm
   home-manager.extraSpecialArgs.hostConfig = {
     enableLact = true;
     isLaptop = false;

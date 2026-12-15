@@ -1,7 +1,6 @@
 { flakePath, ... }:
 
 {
-  # ── fetch ─────────────────────────────────────────────────────────────────
   programs.fastfetch = {
     enable = true;
     settings = {
@@ -18,7 +17,6 @@
     };
   };
 
-  # ── Fish ──────────────────────────────────────────────────────────────────
   home.sessionVariables = {
     EDITOR = "micro";
   };
