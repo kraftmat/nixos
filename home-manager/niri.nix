@@ -313,7 +313,7 @@ xdg.configFile."niri/config.kdl".text = ''
         Mod+Shift+8 { move-column-to-workspace 8; }
         Mod+Shift+9 { move-column-to-workspace 9; }
 
-        Mod+W { spawn "floorp"; }
+        Mod+W { spawn "firefox"; }
         Mod+E { spawn "nautilus"; }
         Mod+Shift+D { spawn "serein"; }
         Pause { spawn "playerctl" "play-pause"; }

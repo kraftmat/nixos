@@ -80,14 +80,20 @@ in
       };
 
       settings = {
-        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+        "toolkit.legacyUserProfileCustomizations.stylesheets" = false;
         "svg.context-properties.content.enabled" = true;
         "userChrome.theme-material" = true;
       };
 
-      userChrome = ''
+       userChrome = ''
         @import url("file://${materialFox}/userChrome.css");
+
+          * {
+                animation: none !important;
+                transition: none !important;
+      }
       '';
+
 
       userContent = ''
         @import url("file://${materialFox}/userContent.css");
