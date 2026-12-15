@@ -1,4 +1,4 @@
-{ flakePath, ... }:
+{ config, flakePath, ... }:
 
 {
   programs.fastfetch = {
@@ -20,6 +20,9 @@
   home.sessionVariables = {
     EDITOR = "micro";
   };
+
+  home.sessionVariables.SSH_AUTH_SOCK =
+    "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
 
   programs.fish = {
     enable = true;

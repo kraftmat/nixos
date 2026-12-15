@@ -17,6 +17,7 @@
     nautilus
     showtime
     loupe
+    bitwarden-desktop
     bibata-cursors
     morewaita-icon-theme
     protonup-qt
