@@ -16,7 +16,6 @@ in
 {
   programs.firefox = {
     enable = true;
-
     policies = {
       DisableFirefoxAccounts = true;
       DisableTelemetry = true;
