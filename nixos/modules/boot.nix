@@ -6,7 +6,7 @@
   boot.loader.limine.efiSupport = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot";
-  boot.loader.limine.style.wallpapers = [ ../../wallpapers/7.jpg ];
+  boot.loader.limine.style.wallpapers = [ ../../assets/wallpapers/7.jpg ];
   boot.supportedFilesystems = [ "btrfs" ];
   services.fstrim.enable = true;
 
