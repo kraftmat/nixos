@@ -50,6 +50,7 @@ inputs = {
             ./hosts/${name}
             ./nixos
             home-manager.nixosModules.home-manager
+            { home-manager.overwriteBackup = true; home-manager.backupFileExtension = "backup"; }
             { nixpkgs.overlays = sharedOverlays; }
           ] ++ nixpkgs.lib.optionals (name == "pc") [
             chaotic.nixosModules.cachyos-eac
