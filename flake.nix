@@ -11,6 +11,10 @@
     nur.url = "github:nix-community/NUR";
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    noctalia-plugins = {
+      url = "github:noctalia-dev/official-plugins";
+      flake = false;
+    };
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     fjordlauncher.url = "github:unmojang/FjordLauncher";

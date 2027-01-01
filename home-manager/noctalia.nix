@@ -1,4 +1,4 @@
-{ config, pkgs, lib, hostConfig, ... }:
+{ config, pkgs, lib, hostConfig, inputs, ... }:
 
 let
   brightness =
@@ -75,7 +75,7 @@ in
       dock.enabled = false;
 
       plugins = {
-        enabled = [ "local/nixgen" ];
+        enabled = [ "local/nixgen" "noctalia/lyrics" ];
         source = [
           {
             name = "local";
@@ -84,6 +84,12 @@ in
               name = "noctalia-local-plugins";
               path = ./plugins;
             };
+            enabled = true;
+          }
+          {
+            name = "official";
+            kind = "path";
+            location = "${inputs.noctalia-plugins}";
             enabled = true;
           }
         ];
@@ -112,7 +118,7 @@ in
         capsule_opacity = 0.92;
         hover_highlight = false;
 
-        start = [ "workspaces" "nixgen" "media" ];
+        start = [ "workspaces" "nixgen" "lyrics" ];
         center = [ "clock" ];
         end = [
           "microphone"
@@ -139,6 +145,15 @@ in
         };
         nixgen = {
           type = "local/nixgen:nixgen";
+        };
+        lyrics = {
+          type = "noctalia/lyrics:bar";
+          display_mode = "lyrics";
+          show_glyph = false;
+          auto_size = true;
+          min_width = 200;
+          max_width = 600;
+          hide_when_no_media = true;
         };
         "sysmon-cpu" = {
           type = "sysmon";

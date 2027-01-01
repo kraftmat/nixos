@@ -3,6 +3,10 @@
 {
   xdg.enable = true;
 
+  home.sessionVariables = {
+    XDG_CURRENT_DESKTOP = "umbriel";
+  };
+
   xdg.systemDirs.data = [ "${pkgs.adw-gtk3}/share" ];
 
   gtk = {
