@@ -50,6 +50,11 @@
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/bw-lite@bensarmiento.com/latest.xpi";
           installation_mode = "force_installed";
         };
+
+        "pywalfox@frewacom.org" = {
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/pywalfox@frewacom.org/latest.xpi";
+          installation_mode = "force_installed";
+        };
       };
     };
 

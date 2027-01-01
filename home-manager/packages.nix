@@ -2,6 +2,7 @@
 
 {
   home.packages = with pkgs; [
+  	cava
 	jq
 	opencode
 	kdePackages.kate

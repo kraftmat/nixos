@@ -50,8 +50,9 @@ in
 
         templates = {
           enable_builtin_templates = true;
-          builtin_ids = [ "umbriel" "ghostty" "qt" "gtk3" "gtk4" ];
-          enable_community_templates = false;
+          builtin_ids = [ "umbriel" "ghostty" "qt" "gtk3" "gtk4" "btop" "cava" ];
+          enable_community_templates = true;
+          community_ids = [ "pywalfox" "steam" "opencode" ];
 
           user = {
             fluxer = {
