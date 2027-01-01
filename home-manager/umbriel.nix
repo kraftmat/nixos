@@ -267,7 +267,7 @@
     "Mod+Shift+P" = { action = "dpms-off", repeat = false }
 
     "Mod+Shift+D" = { action = "spawn equibop", repeat = false }
-    "Mod+Shift+Q" = { action = "spawn fluxer", repeat = false }
+    "Mod+Shift+Q" = { action = "spawn fluxer-bin", repeat = false }
 
     [include]
     files = []
