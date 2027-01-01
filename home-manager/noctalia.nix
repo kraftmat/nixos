@@ -27,6 +27,11 @@ in
         font_family = "Inter Nerd Font";
         time_format = "{:%H:%M}";
         clipboard_enabled = true;
+        launcher = {
+        layout = "simple"; 
+        categories = false; 
+        	
+        };
       };
 
       shell.panel.borders = false;
@@ -99,7 +104,7 @@ in
         layer = "top";
         position = "top";
         thickness = 36;
-        background_opacity = 0.92;
+        background_opacity = 0;
         compositor_blur = true;
         radius = 0;
         margin_ends = 0;
@@ -174,6 +179,8 @@ in
       };
     };
   };
+
+  
 
   xdg.configFile = {
     "noctalia/templates/fluxer.css".source = ./cfg/noctalia-fluxer.css;

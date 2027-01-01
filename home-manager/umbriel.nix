@@ -266,6 +266,9 @@
     "Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
     "Mod+Shift+P" = { action = "dpms-off", repeat = false }
 
+    "Mod+Shift+D" = { action = "spawn equibop", repeat = false }
+    "Mod+Shift+Q" = { action = "spawn fluxer", repeat = false }
+
     [include]
     files = []
 
