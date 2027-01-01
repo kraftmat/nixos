@@ -12,7 +12,6 @@
 	--accent-3: {{ colors.tertiary.default.hex }};
 	--accent-4: {{ colors.surface_container_high.default.hex }};
 	--accent-5: {{ colors.tertiary.default.hex }};
-	--mention: {{ colors.primary.default.hex }};
 	--mention-hover: {{ colors.primary_container.default.hex }};
 	--text-0: {{ colors.on_primary.default.hex }};
 	--text-1: {{ colors.on_surface.default.hex }};
@@ -57,3 +56,4 @@
   color: var(--text-0) !important;
   fill: var(--text-0) !important;
 }
+
