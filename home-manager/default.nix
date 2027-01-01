@@ -2,10 +2,9 @@
 
 {
   imports = [
-    ./dms.nix
-    ./niri.nix
+    ./noctalia.nix
+    ./umbriel.nix
     ./qtct.nix
-    ./cfg/matugen.nix
 
     ./packages.nix
     ./desktop.nix
@@ -16,7 +15,6 @@
     ./firefox.nix
     ./micro.nix
     ./equibop.nix
-    ./nixmonitor.nix
     ./mangohud.nix
   ];
 

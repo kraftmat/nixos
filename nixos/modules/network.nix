@@ -2,7 +2,8 @@
 
 {
   networking.networkmanager.enable = true;
-  networking.networkmanager.dns = "none";
+  networking.networkmanager.dns = "systemd-resolved";
+  services.resolved.enable = true;
   networking.nameservers = [
     "1.1.1.1"
     "1.0.0.1"
@@ -19,4 +20,5 @@
   # ssh
   services.openssh.enable = true;
   services.openssh.ports = [ 2222 ];
+  services.openssh.openFirewall = false;
 }

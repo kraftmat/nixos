@@ -1,7 +1,10 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
-  programs.niri.enable = true;
+  programs.umbriel = {
+    enable = true;
+    package = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  };
 
   programs.fish.enable = true;
 
@@ -12,12 +15,6 @@
 
   environment.sessionVariables = {
     MOZ_ENABLE_WAYLAND = "1";
-  };
-
-  xdg.portal = {
-    enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
-    config.common.default = "gnome";
   };
 
   security.polkit.enable = true;

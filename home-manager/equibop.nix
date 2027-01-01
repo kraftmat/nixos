@@ -16,7 +16,6 @@
       discordBranch        = "canary";
     };
     equicord = {
-      extraQuickCss = builtins.readFile ./cfg/dank-discord.css;
       settings = {
         notifyAboutUpdates = false;
         useQuickCss        = true;

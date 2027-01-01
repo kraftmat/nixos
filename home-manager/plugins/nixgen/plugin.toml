@@ -1,0 +1,10 @@
+id = "local/nixgen"
+name = "Nix Generations"
+version = "1.0.0"
+plugin_api = 3
+author = "local"
+description = "Shows the total disk size of Nix system generations."
+
+[[widget]]
+id = "nixgen"
+entry = "widget.luau"

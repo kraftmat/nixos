@@ -12,5 +12,6 @@
     ./audio.nix
     ./nix.nix
     ./home-manager.nix
+    ./podman.nix
   ];
 }

@@ -1,7 +1,7 @@
 { config, lib, pkgs, hostName, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ../../nixos/modules/podman.nix];
+  imports = [ ./hardware-configuration.nix ];
 
   networking.hostName = hostName;
 

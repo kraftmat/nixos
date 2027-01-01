@@ -3,6 +3,17 @@
 {
   xdg.enable = true;
 
+  xdg.systemDirs.data = [ "${pkgs.adw-gtk3}/share" ];
+
+  gtk = {
+    enable = true;
+    colorScheme = "dark";
+    theme = {
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
+    };
+  };
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {

@@ -1,26 +1,21 @@
 {
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
 
-inputs = {
-  nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    chaotic.url = "github:chaotic-cx/nyx";
 
-  chaotic.url = "github:chaotic-cx/nyx";
+    home-manager.url = "github:nix-community/home-manager/master";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-  home-manager.url = "github:nix-community/home-manager/master";
-  home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    nur.url = "github:nix-community/NUR";
 
-  nur.url = "github:nix-community/NUR";
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
-  dms.url = "github:AvengeMedia/DankMaterialShell/stable";
-  dms.inputs.nixpkgs.follows = "nixpkgs";
-
-  dms-plugin-registry.url = "github:AvengeMedia/dms-plugin-registry";
-  dms-plugin-registry.inputs.nixpkgs.follows = "nixpkgs";
-
-  fjordlauncher.url = "github:unmojang/FjordLauncher";
-  fjordlauncher.inputs.nixpkgs.follows = "nixpkgs";
-};
-
+    fjordlauncher.url = "github:unmojang/FjordLauncher";
+    fjordlauncher.inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   outputs = { nixpkgs, nixpkgs-stable, chaotic, home-manager, nur, ... } @ inputs:
     let
@@ -44,7 +39,6 @@ inputs = {
           inherit system;
           specialArgs = {
             inherit inputs hostName pkgs-stable;
-            inherit (inputs) dms dms-plugin-registry fjordlauncher chaotic;
           };
           modules = [
             ./hosts/${name}

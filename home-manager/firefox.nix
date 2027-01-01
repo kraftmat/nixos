@@ -1,18 +1,5 @@
-{ config, pkgs, ... }:
+{ ... }:
 
-let
-  materialFoxSource = ../assets/chrome;
-
-  materialFox = pkgs.runCommand "material-fox" { } ''
-    mkdir -p "$out"
-    cp -R ${materialFoxSource}/. "$out/"
-    chmod -R u+w "$out"
-
-    rm -f "$out/theme-material-blue.css"
-    ln -s "${config.home.homeDirectory}/.config/dms/firefox.css" \
-      "$out/theme-material-blue.css"
-  '';
-in
 {
   programs.firefox = {
     enable = true;
@@ -79,24 +66,9 @@ in
       };
 
       settings = {
-        "toolkit.legacyUserProfileCustomizations.stylesheets" = false;
+        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
         "svg.context-properties.content.enabled" = true;
-        "userChrome.theme-material" = true;
       };
-
-       userChrome = ''
-        @import url("file://${materialFox}/userChrome.css");
-
-          * {
-                animation: none !important;
-                transition: none !important;
-      }
-      '';
-
-
-      userContent = ''
-        @import url("file://${materialFox}/userContent.css");
-      '';
     };
   };
 }

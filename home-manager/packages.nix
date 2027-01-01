@@ -1,18 +1,17 @@
-{ pkgs, pkgs-stable, inputs, yapfast, serein, ... }:
+{ pkgs, pkgs-stable, inputs, ... }:
 
 {
   home.packages = with pkgs; [
 	jq
+	opencode
 	kdePackages.kate
 	appimage-run
   	wl-freeze
-    xwayland-satellite
     wl-clipboard
     brightnessctl
     pwvucontrol
     libinput
     playerctl
-    cliphist
     btop
     nautilus
     showtime
@@ -36,7 +35,7 @@
     compsize
     valent
 	fluxer-bin
-	mumble
+	pkgs-stable.mumble
     umu-launcher
     lutris
     heroic

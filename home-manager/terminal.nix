@@ -5,7 +5,7 @@
     enable = true;
     enableFishIntegration = true;
     settings = {
-      theme = "dankcolors";
+      theme = "noctalia";
       font-family = "JetBrainsMono Nerd Font";
       font-size = 12;
       window-padding-y = 15;
